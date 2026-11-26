@@ -37,6 +37,8 @@ Evaluated only on jobs the user labeled by hand (52 labels), since the fallback 
 
 The test set is only 11 jobs, so each prediction moves accuracy by about 9 points. These numbers are directionally encouraging, not precise.
 
+Across all 52 labels, 71% are "not interested," so this test split happened to have a below-average baseline (64%); on a more typical split, the model's improvement over the baseline would likely be smaller.
+
 ## Key design decisions
 
 **Eligibility filtering vs. personalization are different problems.** Searching for jobs is a fairly binary process. There are hard eligibility constraints (topic, seniority, language) that bar candidates from applying at all. Early versions of opportunity-rank chose which jobs to label using a live search query, so the user was often asked to label jobs they weren't qualified for, like senior and staff roles — spending labels on decisions that were obvious. The live query was replaced with an eligibility filter, so every label goes toward a job the user could actually apply to.
@@ -51,7 +53,7 @@ The lesson I'm taking away is to test the core assumption cheaply before buildin
 
 ## Current features (39 total, across five categories)
 
-- **Topic (8):** keyword matches in the description (python, machine learning, algorithms, mathematics, statistics, backend, frontend)
+- **Topic (8):** keyword matches in the description (python, machine, learning, algorithms, mathematics, statistics, backend, frontend — "machine" and "learning" are checked as separate words)
 - **Seniority (3):** entry / mid / staff+, from the title (one-hot)
 - **Company (22):** one flag per company (one-hot)
 - **Region (2):** US West Coast / East Coast flags
